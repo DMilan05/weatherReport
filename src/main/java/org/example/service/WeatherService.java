@@ -10,9 +10,10 @@ import org.springframework.web.client.RestTemplate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
+
 @Service
 public class WeatherService {
+    @Autowired
     private final WeatherRepository repository;
     private final RestTemplate restTemplate = new RestTemplate();
 
@@ -23,18 +24,26 @@ public class WeatherService {
         this.repository = repository;
     }
 
+    @SuppressWarnings("unchecked")
     public WeatherData fetchWeather(String city) {
-        String url = "https://api.openweathermap.org/data/2.5/weather?q=" +
-                city + "&appid=" + apiKey + "&units=metric";
-        Map<String, Object> response = restTemplate.getForObject(url, Map.class);
-        double temp = ((Map<String, Double>) response.get("main")).get("temp");
-        double humidity = ((Map<String, Double>) response.get("main")).get("humidity");
-        double wind = ((Map<String, Double>) ((Map<String, Object>) response.get("wind"))).get("speed");
+        String url = "https://api.openweathermap.org/data/2.5/weather?q="
+                + city + "&appid=" + apiKey + "&units=metric";
 
-        WeatherData data = new WeatherData(city, temp, humidity, wind, LocalDateTime.now());
+        Map<String, Object> response =
+                restTemplate.getForObject(url, Map.class);
+        Map<String, Object> main = (Map<String, Object>) response.get("main");
+        Map<String, Object> wind = (Map<String, Object>) response.get("wind");
+
+        double temp = ((Number) main.get("temp")).doubleValue();
+        double humidity = ((Number) main.get("humidity")).doubleValue();
+        double windSpeed = ((Number) wind.get("speed")).doubleValue();
+        WeatherData data =
+                new WeatherData(city, temp,
+                        humidity, windSpeed, LocalDateTime.now());
         repository.save(data);
         return data;
     }
+
 
     public List<WeatherData> getAllWeatherData() {
         return repository.findAll();

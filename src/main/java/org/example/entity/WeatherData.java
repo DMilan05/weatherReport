@@ -1,12 +1,11 @@
 package org.example.entity;
 
-import jakarta.persistence.CascadeType;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,6 +14,10 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 
 @Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class WeatherData {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,4 +28,13 @@ public class WeatherData {
     private double windSpeed;
     private LocalDateTime timestamp;
 
+    // Extra konstruktor (ha nem akarod mindig az id-t megadni)
+    public WeatherData(String city, double temperature, double humidity,
+                       double windSpeed, LocalDateTime timestamp) {
+        this.city = city;
+        this.temperature = temperature;
+        this.humidity = humidity;
+        this.windSpeed = windSpeed;
+        this.timestamp = timestamp;
+    }
 }

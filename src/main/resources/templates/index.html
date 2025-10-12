@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container py-4">
+<h1 class="text-center mb-4">🌦 Weather Dashboard</h1>
+
+<form th:action="@{/refresh}" method="post" class="mb-3 d-flex">
+    <input type="text" name="city" placeholder="Enter city" class="form-control me-2">
+    <button type="submit" class="btn btn-primary">Fetch</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+    <tr><th>City</th><th>Temp (°C)</th><th>Humidity (%)</th><th>Wind (m/s)</th><th>Time</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="w : ${weatherList}">
+        <td th:text="${w.city}"></td>
+        <td th:text="${w.temperature}"></td>
+        <td th:text="${w.humidity}"></td>
+        <td th:text="${w.windSpeed}"></td>
+        <td th:text="${#temporals.format(w.timestamp, 'HH:mm:ss dd-MM')}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
