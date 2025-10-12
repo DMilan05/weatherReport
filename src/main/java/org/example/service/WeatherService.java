@@ -38,7 +38,7 @@ public class WeatherService {
         double humidity = ((Number) main.get("humidity")).doubleValue();
         double windSpeed = ((Number) wind.get("speed")).doubleValue();
 
-        WeatherData data = new WeatherData(city, temp, humidity, windSpeed, LocalDateTime.now());
+        WeatherData data = new WeatherData();
         repository.save(data);
         return data;
     }
