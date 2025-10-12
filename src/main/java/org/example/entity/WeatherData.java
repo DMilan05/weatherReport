@@ -28,13 +28,5 @@ public class WeatherData {
     private double windSpeed;
     private LocalDateTime timestamp;
 
-    // Extra konstruktor (ha nem akarod mindig az id-t megadni)
-    public WeatherData(String city, double temperature, double humidity,
-                       double windSpeed, LocalDateTime timestamp) {
-        this.city = city;
-        this.temperature = temperature;
-        this.humidity = humidity;
-        this.windSpeed = windSpeed;
-        this.timestamp = timestamp;
-    }
+
 }

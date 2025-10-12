@@ -14,8 +14,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class WeatherController {
     private final WeatherService service;
 
-    public WeatherController(WeatherService service) {
-        this.service = service;
+    public WeatherController(WeatherService weatherService) {
+        this.service = weatherService;
     }
 
     @GetMapping("/")
