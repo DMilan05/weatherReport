@@ -24,24 +24,38 @@ public class WeatherService {
         this.repository = repository;
     }
 
-    @SuppressWarnings("unchecked")
     public WeatherData fetchWeather(String city) {
-        String url = "https://api.openweathermap.org/data/2.5/weather?q="
-                + city + "&appid=" + apiKey + "&units=metric";
+        try {
+            String url = "https://api.openweathermap.org/data/1.0/weather?q=" + city
+                    + "&appid=" + apiKey + "&units=metric";
 
-        Map<String, Object> response =
-                new RestTemplate().getForObject(url, Map.class);
-        Map<String, Object> main = (Map<String, Object>) response.get("main");
-        Map<String, Object> wind = (Map<String, Object>) response.get("wind");
+            Map<String, Object> response = restTemplate.getForObject(url, Map.class);
+            Map<String, Object> main = (Map<String, Object>) response.get("main");
+            Map<String, Object> wind = (Map<String, Object>) response.get("wind");
 
-        double temp = ((Number) main.get("temp")).doubleValue();
-        double humidity = ((Number) main.get("humidity")).doubleValue();
-        double windSpeed = ((Number) wind.get("speed")).doubleValue();
+            double temp = ((Number) main.get("temp")).doubleValue();
+            double humidity = ((Number) main.get("humidity")).doubleValue();
+            double windSpeed = ((Number) wind.get("speed")).doubleValue();
 
-        WeatherData data = new WeatherData();
-        repository.save(data);
-        return data;
+            WeatherData data = WeatherData.builder()
+                    .city(city)
+                    .temperature(temp)
+                    .humidity(humidity)
+                    .windSpeed(windSpeed)
+                    .timestamp(LocalDateTime.now())
+                    .build();
+
+            repository.save(data);
+            return data;
+
+        } catch (Exception e) {
+            System.err.println("❌ Weather API hiba: " + e.getMessage());
+            return null;
+        }
     }
+
+
+
 
     public List<WeatherData> getAllWeatherData() {
         return repository.findAll();

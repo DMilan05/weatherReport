@@ -9,10 +9,11 @@
 <body class="container py-4">
 <h1 class="text-center mb-4">🌦 Weather Dashboard</h1>
 
-<form th:action="@{/refresh}" method="post" class="mb-3 d-flex">
+<form th:action="@{/weather/refresh}" method="get" class="d-flex mb-3">
     <input type="text" name="city" placeholder="Enter city" class="form-control me-2">
     <button type="submit" class="btn btn-primary">Fetch</button>
 </form>
+
 
 <table class="table table-striped">
     <thead>

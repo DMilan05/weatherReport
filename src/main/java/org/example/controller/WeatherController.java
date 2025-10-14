@@ -1,5 +1,6 @@
 package org.example.controller;
 
+import org.example.entity.WeatherData;
 import org.example.service.WeatherService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -23,10 +24,12 @@ public class WeatherController {
         model.addAttribute("weatherList", service.getAllWeatherData());
         return "index";
     }
-
-    @PostMapping("/refresh")
-    public String refreshWeather(@RequestParam String city) {
+    @GetMapping("/refresh")
+    public String refreshWeather(@RequestParam(defaultValue = "Budapest") String city) {
         service.fetchWeather(city);
-        return "redirect:/";
+        return "redirect:/weather/";
     }
+
+
+
 }
