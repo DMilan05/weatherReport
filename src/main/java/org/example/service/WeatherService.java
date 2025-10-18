@@ -26,7 +26,7 @@ public class WeatherService {
 
     public WeatherData fetchWeather(String city) {
         try {
-            String url = "https://api.openweathermap.org/data/1.0/weather?q=" + city
+            String url = "https://api.openweathermap.org/data/2.5/weather?q=" + city
                     + "&appid=" + apiKey + "&units=metric";
 
             Map<String, Object> response = restTemplate.getForObject(url, Map.class);
